@@ -18,30 +18,21 @@ npm run build        # نسخة الإنتاج في dist/
 npm run serve:dist   # يعرض dist/ مثل Netlify تماماً (نفس رؤوس الأمان) على http://localhost:5181
 ```
 
-## الرفع على Netlify
+## الموقع المنشور
 
-الإعدادات جاهزة في الملفات التالية، فلا حاجة لضبط أي شيء يدوياً:
+- **الرابط:** https://deljan-crm.netlify.app
+- **في Netlify:** الفريق `diyarhussein26`، المشروع `deljan-crm`.
+- **حماية «Netlify login»:** أُطفئت لهذا الموقع فقط. البيانات محمية بتسجيل دخول التطبيق، ويبقى الإعداد العام للفريق كما هو.
 
-- `netlify.toml`
-- `public/_headers`
-- `public/_redirects`
-
-**الطريقة 1 – من GitHub (موصى بها، أي تعديل لاحق يُرفع تلقائياً):**
-1. ارفع المشروع إلى GitHub.
-2. في Netlify اختر **Add new site** ثم **Import an existing project** ثم **GitHub**، واختر المستودع `deljan-cmr`.
-3. Netlify يقرأ الإعدادات وحده (`npm run build` ثم `dist`). اضغط **Deploy**.
-
-**الطريقة 2 – من سطر الأوامر:**
+**لرفع نسخة جديدة بعد أي تعديل:**
 
 ```bash
-npx netlify-cli login
+npm run build && npx netlify-cli deploy --prod --dir dist --no-build --site deljan-crm
 ```
 
-```bash
-npm run build && npx netlify-cli deploy --create-site deljan-crm --prod --dir dist
-```
-
-**الطريقة 3 – سحب وإفلات:** شغّل `npm run build`، ثم اسحب مجلد `dist` إلى https://app.netlify.com/drop
+**طرق بديلة:**
+- اربط مستودع GitHub من لوحة Netlify (Project configuration ثم Build & deploy) ليتم النشر تلقائياً.
+- أو اسحب مجلد `dist` إلى صفحة النشر اليدوي.
 
 ### بعد أول رفع (مرة واحدة)
 
