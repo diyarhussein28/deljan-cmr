@@ -33,8 +33,9 @@ Custom domain, public marketing site, multiple users/roles, native App Store app
 3. Next.js (PDF option 2) — rejected: no server rendering needed; a static SPA is simpler on Netlify.
 
 ## Decisions (owner-approved in the walkthrough)
-- UI fully Arabic, RTL, German term next to each category. Latin digits, EUR in de-DE format
-  (1.234,50 €), dates dd.MM.yyyy. Light/dark mode. Mobile bottom nav, desktop sidebar.
+- UI entirely in German (owner correction 2026-12-18: "كلشي باللغة الالمانية"), LTR. EUR in de-DE
+  format (1.234,50 €), dates dd.MM.yyyy. Light/dark mode. Mobile bottom nav, desktop sidebar.
+  The owner chats in Arabic; the app itself has no Arabic text.
 - Supabase project `deljan-crm` (ref `myputlavrajeiqffalqs`, eu-central-1, $0/month).
 - Single owner: a DB trigger rejects any auth signup once one user exists.
 - TOTP 2FA via Supabase MFA; RLS requires aal2 once a factor is verified.
