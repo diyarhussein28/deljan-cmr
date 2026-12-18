@@ -129,7 +129,9 @@ function QuickAddForm({ opts, onDone }: { opts: QuickAddOptions; onDone: () => v
         </p>
       ) : (
         <>
-          <ClientMainFields draft={client} set={(p) => setClient((d) => ({ ...d, ...p }))} errors={errors} autoFocus />
+          <div className={attachTo ? 'pointer-events-none opacity-40' : undefined} aria-disabled={!!attachTo}>
+            <ClientMainFields draft={client} set={(p) => setClient((d) => ({ ...d, ...p }))} errors={errors} autoFocus />
+          </div>
           {duplicate && (
             <div className="flex flex-wrap items-start gap-3 rounded-xl border border-warn/40 bg-warn-bg px-3 py-2.5 text-sm text-warn">
               <UserCheck className="mt-0.5 size-4 shrink-0" />

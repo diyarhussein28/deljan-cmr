@@ -2,13 +2,14 @@ import { Briefcase, User } from 'lucide-react'
 import { useMemo, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { PageHeader } from '../components/PageHeader'
+import { FullScreenSpinner } from '../components/ui/Spinner'
 import { useCrmData } from '../data/store'
 import { CATEGORIES, CLIENT_TYPES, STATUS_META, type CategoryMeta } from '../lib/constants'
 import { folderCounts } from '../lib/stats'
 import type { ClientType, Status } from '../lib/types'
 
 export function FoldersPage() {
-  const { rows, clients } = useCrmData()
+  const { rows, clients, isLoading } = useCrmData()
   const counts = useMemo(() => folderCounts(rows), [rows])
   const byType = useMemo(() => {
     const out: Record<ClientType, { clients: number; contracts: number }> = {
@@ -19,6 +20,8 @@ export function FoldersPage() {
     for (const r of rows) out[r.client.client_type].contracts += 1
     return out
   }, [clients, rows])
+
+  if (isLoading) return <FullScreenSpinner />
 
   return (
     <>

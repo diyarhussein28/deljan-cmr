@@ -37,6 +37,7 @@ export function PrintPage() {
   if (isLoading) return <FullScreenSpinner />
 
   return (
+    <div className="min-h-dvh bg-white">
     <div className="mx-auto max-w-[1100px] bg-white p-6 text-[#14213D] print:max-w-none print:p-0">
       <style>{'@page { size: A4 landscape; margin: 12mm; }'}</style>
       <div className="no-print mb-6 flex gap-2">
@@ -58,7 +59,8 @@ export function PrintPage() {
           {list.length} Verträge
         </div>
       </header>
-      <table className="w-full border-collapse text-[10.5px]">
+      <div className="overflow-x-auto print:overflow-visible">
+      <table className="w-full min-w-[900px] border-collapse text-[10.5px] print:min-w-0">
         <thead>
           <tr className="border-b border-[#14213D] text-left">
             {['Kunde', 'Typ', 'Telefon', 'Sparte', 'Status', 'Anbieter', 'Vertragsnr.', 'Beitrag', 'Provision', 'Wiedervorlage', 'Abgeschl.'].map((h) => (
@@ -99,6 +101,8 @@ export function PrintPage() {
           </tr>
         </tfoot>
       </table>
+      </div>
+    </div>
     </div>
   )
 }

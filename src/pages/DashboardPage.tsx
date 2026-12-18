@@ -86,7 +86,7 @@ export function DashboardPage() {
         <Kpi label={isCurrent ? 'Offen' : 'Offen (bis Monatsende)'} value={String(stats.open)} tone="open" to="/vertraege?status=offen" />
         <Kpi label="Provision erzielt" value={formatEURShort(stats.commissionClosed)} />
         <Kpi label="Provision offen" value={formatEURShort(stats.commissionOpen)} />
-        <Kpi label="Neu angelegt" value={String(stats.newInMonth)} />
+        <Kpi label="Neu angelegt" value={String(stats.newInMonth)} className="col-span-2 lg:col-span-1" />
       </section>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[1.35fr_1fr]">
@@ -190,7 +190,19 @@ export function DashboardPage() {
   )
 }
 
-function Kpi({ label, value, tone, to }: { label: string; value: string; tone?: 'open' | 'closed'; to?: string }) {
+function Kpi({
+  label,
+  value,
+  tone,
+  to,
+  className,
+}: {
+  label: string
+  value: string
+  tone?: 'open' | 'closed'
+  to?: string
+  className?: string
+}) {
   const body = (
     <>
       <div className="text-[13px] text-muted">{label}</div>
@@ -205,7 +217,7 @@ function Kpi({ label, value, tone, to }: { label: string; value: string; tone?: 
       </div>
     </>
   )
-  const cls = 'block bg-surface px-4 py-4 sm:px-5'
+  const cls = cn('block bg-surface px-4 py-4 sm:px-5', className)
   return to ? (
     <Link to={to} className={cn(cls, 'hover:bg-surface-2')}>
       {body}

@@ -150,7 +150,7 @@ export function ClientPage() {
             <div className="grid grid-cols-3 overflow-hidden rounded-2xl border border-line bg-surface text-center">
               <Stat label="Offen" value={String(totals.open)} className="text-open" />
               <Stat label="Abgeschlossen" value={String(totals.closed)} className="text-closed" />
-              <Stat label="Provision" value={formatEUR(totals.commission)} />
+              <Stat label="Provision erzielt" value={formatEUR(totals.commission)} />
             </div>
           </Section>
           <Section title="Dokumente">
