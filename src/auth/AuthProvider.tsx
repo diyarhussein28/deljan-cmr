@@ -27,7 +27,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const refreshAal = useCallback(async () => {
     const { data } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel()
-    setAal({ current: (data?.currentLevel as Aal) ?? null, next: (data?.nextLevel as Aal) ?? null })
+    setAal({ current: (data?.currentLevel as Aal) ?? 'aal1', next: (data?.nextLevel as Aal) ?? 'aal1' })
   }, [])
 
   useEffect(() => {

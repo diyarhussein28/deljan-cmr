@@ -25,7 +25,7 @@ export function CategoryChip({ category, sub, className }: { category: Category;
     <span className={cn('inline-flex items-center gap-1.5 text-[13px] text-muted', className)}>
       <span className="h-3 w-1.5 rounded-sm" style={{ background: meta.color }} aria-hidden />
       <span className="font-medium text-text">{meta.label}</span>
-      {sub && <span>· {sub}</span>}
+      {sub && <span>({sub})</span>}
     </span>
   )
 }

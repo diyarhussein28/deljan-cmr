@@ -115,7 +115,7 @@ function Sidebar() {
       </nav>
 
       <div className="mt-6 flex-1 overflow-y-auto px-5 pb-6">
-        <div className="mb-2 text-[12px] font-medium text-muted">Sparten · offen / abgeschlossen</div>
+        <div className="mb-2 text-[12px] font-medium text-muted">Sparten: offen / abgeschlossen</div>
         <ul className="space-y-1">
           {CATEGORIES.map((c) => (
             <li key={c.key} className="flex items-center gap-2 text-sm">

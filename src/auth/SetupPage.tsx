@@ -4,6 +4,7 @@ import { Field, Input } from '../components/ui/Field'
 import { errorMessage } from '../lib/errors'
 import { supabase } from '../lib/supabase'
 import { AuthShell, FormError } from './AuthShell'
+import { useLock } from './lock'
 
 export function passwordProblem(pw: string): string | null {
   if (pw.length < 10) return 'Mindestens 10 Zeichen.'
@@ -18,6 +19,7 @@ export function SetupPage({ onHaveAccount }: { onHaveAccount: () => void }) {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [checkMail, setCheckMail] = useState(false)
+  const { unlock } = useLock()
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault()
@@ -34,6 +36,7 @@ export function SetupPage({ onHaveAccount }: { onHaveAccount: () => void }) {
     setBusy(false)
     if (error) return setError(errorMessage(error))
     if (!data.session) setCheckMail(true)
+    else unlock()
   }
 
   if (checkMail) {

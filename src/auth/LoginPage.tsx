@@ -4,6 +4,7 @@ import { Field, Input } from '../components/ui/Field'
 import { errorMessage } from '../lib/errors'
 import { supabase } from '../lib/supabase'
 import { AuthShell, FormError } from './AuthShell'
+import { useLock } from './lock'
 
 export function LoginPage() {
   const [mode, setMode] = useState<'login' | 'reset'>('login')
@@ -12,6 +13,7 @@ export function LoginPage() {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [sent, setSent] = useState(false)
+  const { unlock } = useLock()
 
   async function onLogin(e: FormEvent) {
     e.preventDefault()
@@ -20,6 +22,7 @@ export function LoginPage() {
     const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password })
     setBusy(false)
     if (error) setError(errorMessage(error))
+    else unlock()
   }
 
   async function onReset(e: FormEvent) {

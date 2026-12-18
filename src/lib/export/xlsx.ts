@@ -19,5 +19,5 @@ export async function downloadXlsx(rows: ContractRow[], fileName: string, sheet 
     sheet: sheet.replace(/[\\/?*[\]:]/g, ' ').slice(0, 31),
     stickyRowsCount: 1,
     columns: EXPORT_COLUMNS.map((c) => ({ width: c.width })),
-  }).toFile(fileName)
+  }, { worker: false }).toFile(fileName)
 }

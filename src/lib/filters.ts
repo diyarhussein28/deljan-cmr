@@ -99,8 +99,8 @@ export function sortContracts(rows: ContractRow[], sort: SortKey = 'newest'): Co
 
 export function filterFromParams(p: URLSearchParams): ContractFilter {
   const f: ContractFilter = {}
-  const q = p.get('q')?.trim()
-  if (q) f.q = q
+  const q = p.get('q')
+  if (q && q.trim()) f.q = q
   const type = p.get('type') as ClientType | null
   if (type && CLIENT_TYPES.includes(type)) f.clientType = type
   const cat = p.get('cat') as Category | null

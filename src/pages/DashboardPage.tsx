@@ -80,7 +80,7 @@ export function DashboardPage() {
       {/* Monthly ledger */}
       <section
         aria-label={`Kennzahlen ${monthLabel(month)}`}
-        className="grid grid-cols-2 overflow-hidden rounded-2xl border border-line bg-surface sm:grid-cols-3 lg:grid-cols-5"
+        className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3 lg:grid-cols-5"
       >
         <Kpi label="Abgeschlossen" value={String(stats.closed)} tone="closed" to="/vertraege?status=abgeschlossen" />
         <Kpi label={isCurrent ? 'Offen' : 'Offen (bis Monatsende)'} value={String(stats.open)} tone="open" to="/vertraege?status=offen" />
@@ -205,7 +205,7 @@ function Kpi({ label, value, tone, to }: { label: string; value: string; tone?: 
       </div>
     </>
   )
-  const cls = 'block border-b border-r border-line px-4 py-4 sm:px-5'
+  const cls = 'block bg-surface px-4 py-4 sm:px-5'
   return to ? (
     <Link to={to} className={cn(cls, 'hover:bg-surface-2')}>
       {body}
